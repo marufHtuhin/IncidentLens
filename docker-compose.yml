@@ -1,0 +1,36 @@
+# IncidentLens v2 — local production-like stack.
+#   cp .env.example .env   # then set SECRET_KEY (required) + FRONTEND_ORIGINS
+#   docker compose up --build
+# Backend: http://localhost:8000  Frontend: http://localhost:4173
+services:
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      SECRET_KEY: ${SECRET_KEY:-}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:4173,http://localhost:5173}
+      INCIDENTLENS_DATA_DIR: /app/data
+    ports:
+      - "8000:8000"
+    volumes:
+      - incidentlens-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    ports:
+      - "4173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  incidentlens-data:

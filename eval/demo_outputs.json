@@ -1,0 +1,87 @@
+{
+  "deploy-outage": {
+    "incident_id": "INC-64901CA4",
+    "latency_s": 1.504,
+    "rca": "deploy-regression",
+    "confidence": 1.0,
+    "summary": "Root cause for checkout-api: Deploy regression \u2014 recent release introduced the fault. Errors began within minutes of a deploy, involve a new error class from the new version, and the previous version was stable. Confidence 100% based on 5 supporting evidence items.",
+    "recommendation": "rollback",
+    "rec_status": "awaiting_approval",
+    "hypotheses": [
+      [
+        "deploy-regression",
+        1.0
+      ],
+      [
+        "pool-exhaustion",
+        0.25
+      ],
+      [
+        "transient-upstream",
+        0.25
+      ]
+    ],
+    "citations": [
+      "PM-2026-10-19",
+      "PM-2026-11-04",
+      "RB-01",
+      "RB-02"
+    ],
+    "audit_events": 9
+  },
+  "false-alarm": {
+    "incident_id": "INC-50E1F15A",
+    "latency_s": 1.277,
+    "rca": "transient-upstream",
+    "confidence": 1.0,
+    "summary": "Root cause for search-api: Transient upstream blip \u2014 false alarm, self-recovered. The error spike recovered on its own with no intervention, no recent change, and no saturated resource. Confidence 100% based on 5 supporting evidence items.",
+    "recommendation": "no-action",
+    "rec_status": "awaiting_approval",
+    "hypotheses": [
+      [
+        "transient-upstream",
+        1.0
+      ],
+      [
+        "pool-exhaustion",
+        0.375
+      ],
+      [
+        "downstream-slow",
+        0.25
+      ]
+    ],
+    "citations": [
+      "PM-2026-09-27",
+      "PM-2026-10-19",
+      "RB-03"
+    ],
+    "audit_events": 9
+  },
+  "pool-exhaustion": {
+    "incident_id": "INC-E170C393",
+    "latency_s": 1.088,
+    "rca": "pool-exhaustion",
+    "confidence": 1.0,
+    "summary": "Root cause for payments-api: Database connection pool exhaustion. The connection pool is saturated while the database itself is healthy, and request time is dominated by waiting for a connection. Confidence 100% based on 7 supporting evidence items.",
+    "recommendation": "increase-pool",
+    "rec_status": "awaiting_approval",
+    "hypotheses": [
+      [
+        "pool-exhaustion",
+        1.0
+      ],
+      [
+        "transient-upstream",
+        0.375
+      ]
+    ],
+    "citations": [
+      "PM-2026-10-19",
+      "RB-02",
+      "RB-03",
+      "RB-04"
+    ],
+    "audit_events": 9
+  }
+}
